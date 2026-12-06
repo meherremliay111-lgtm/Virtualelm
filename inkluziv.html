@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnklüziv təhsil · Virtual Lab</title>
+<meta name="description" content="Hər uşaq üçün əlçatan elm: sadələşdirilmiş simulyatorlar, ehtiyaca görə bələdçi, müəllim və valideyn bələdçisi, iş vərəqləri.">
+<meta name="theme-color" content="#1F6FEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231F6FEB'/%3E%3Cpath d='M19 11h10M21 11v9l-8 13a4 4 0 0 0 3.4 6h15.2a4 4 0 0 0 3.4-6l-8-13v-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/elcatanliq.js"></script>
+</head>
+<body data-sehife="inkluziv">
+<div id="yol"></div>
+<main id="esas" tabindex="-1">
+<section class="hero cap-gizle" style="padding-bottom:32px">
+  <div class="konteyner">
+    <span class="ust-yazi">♿ Hər uşaq üçün elm</span>
+    <h1>İnklüziv təhsil</h1>
+    <div class="blok" style="max-width:860px">
+      <p data-oxu style="font-size:1.08rem">İnklüziv təhsil o deməkdir ki, bütün uşaqlar birlikdə və bərabər öyrənir. Hər uşağın öz sürəti və öz yolu var. Bəzi uşaqlar daha böyük yazı, bəziləri səs, bəziləri isə sakit mühit istəyir. Aşağıda ehtiyacı seçin: uyğun ayarlar bir düymə ilə açılır.</p>
+      <p class="ayar-veziyyet" id="ayar-veziyyet"></p>
+      <div class="dugme-qrup">
+        <button type="button" class="btn" id="elc-panel-ac">♿ Əlçatanlıq ayarlarını aç</button>
+        <button type="button" class="btn ikinci" id="ayar-sifirla">↺ Ayarları sıfırla</button>
+      </div>
+      <nav class="inkl-menyu" aria-label="Bu səhifədə">
+        <a href="#ehtiyac">🧭 Ehtiyaca görə bələdçi</a>
+        <a href="#nitq">🗣️ Loqopedik və psixoloji testlər</a>
+        <a href="#autizm">🧩 Autizm üçün simulyatorlar</a>
+        <a href="#sade">🧸 Sadə simulyatorlar</a>
+        <a href="#luget">📚 Sadə lüğət</a>
+        <a href="#plan">🗓️ Mənim planım</a>
+        <a href="#beledci">🧑‍🏫 Müəllim və valideyn üçün</a>
+        <a href="vereq.html">🖨 İş vərəqləri</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="ehtiyac" aria-labelledby="eht-bas">
+  <div class="bolme-bas"><div><h2 id="eht-bas">🧭 Ehtiyaca görə bələdçi</h2><p data-oxu>Hansı ayarı açım? Hansı simulyator daha uyğundur? Sinifdə nə edim? “Bu ayarları aç” düyməsi uyğun ayarları dərhal açır, sonra istənilən vaxt dəyişə bilərsiniz.</p></div></div>
+  <div class="sebeke" id="ehtiyac-sebeke"></div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="nitq" aria-labelledby="nitq-bas">
+  <div class="bolme-bas"><div><h2 id="nitq-bas">🗣️ Loqopedik və psixoloji testlər</h2><p data-oxu>Nitqin inkişafı üçün ilkin yoxlama, diqqət, yaddaş və emosiya testləri, həmçinin səs, heca və artikulyasiya üzrə oyun-simulyatorlar. Testlər diaqnoz deyil, cavablar heç yerdə saxlanılmır.</p></div><a class="btn ikinci" href="nitq.html">Hamısına bax</a></div>
+  <div class="sebeke" style="grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))">
+    <a class="sade-kart" href="nitq.html?b=loqo"><span class="ikon" aria-hidden="true">🗣️</span><b>Loqopedik yoxlama</b><small style="color:var(--zeif)">Valideyn və müəllim üçün, 3–10 yaş</small></a>
+    <a class="sade-kart" href="nitq.html?b=sulte"><span class="ikon" aria-hidden="true">🔢</span><b>Diqqət: Şulte cədvəli</b><small style="color:var(--zeif)">1-dən 25-ə qədər rəqəmləri tap</small></a>
+    <a class="sade-kart" href="nitq.html?b=yaddas"><span class="ikon" aria-hidden="true">🧠</span><b>Yaddaş testi</b><small style="color:var(--zeif)">10 şəkli yadda saxla və tap</small></a>
+    <a class="sade-kart" href="nitq.html?b=emosiya"><span class="ikon" aria-hidden="true">💛</span><b>Necə hiss edirəm?</b><small style="color:var(--zeif)">Uşaq üçün əhval sorğusu</small></a>
+    <a class="sade-kart" href="nitq.html?b=ses"><span class="ikon" aria-hidden="true">🔤</span><b>Səsi tap</b><small style="color:var(--zeif)">R, L, Ş, S, Z, Ç səsləri</small></a>
+    <a class="sade-kart" href="nitq.html?b=heca"><span class="ikon" aria-hidden="true">👏</span><b>Hecalara böl</b><small style="color:var(--zeif)">Əl çal və hecaları say</small></a>
+    <a class="sade-kart" href="nitq.html?b=artik"><span class="ikon" aria-hidden="true">👅</span><b>Artikulyasiya gimnastikası</b><small style="color:var(--zeif)">Dil və dodaq üçün 7 məşq</small></a>
+  </div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="autizm" aria-labelledby="autizm-bas">
+  <div class="bolme-bas"><div><h2 id="autizm-bas">🧩 Autizm üçün xüsusi simulyatorlar</h2><p data-oxu>Sakit, addım-addım simulyatorlar: bütün addımlar əvvəlcədən görünür, hər dəfə bir düymə basılır, səs yalnız siz açanda çıxır, istənilən vaxt fasilə vermək olur.</p></div><a class="btn ikinci" href="autizm.html">Hamısı və necə qurulub</a></div>
+  <div class="sebeke" id="autizm-sebeke" style="grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))"></div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="sade" aria-labelledby="sade-bas">
+  <div class="bolme-bas"><div><h2 id="sade-bas">🧸 Sadələşdirilmiş simulyatorlar</h2><p data-oxu>Az düymə, böyük şəkillər və qısa izah. Kartı seçin, simulyator sadə rejimdə açılacaq.</p></div></div>
+  <div class="sebeke" id="sade-sebeke" style="grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))"></div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="luget" aria-labelledby="luget-bas">
+  <div class="bolme-bas"><div><h2 id="luget-bas">📚 Sadə lüğət</h2><p data-oxu>Simulyatorlardakı çətin sözlər sadə dillə. Dərsdən əvvəl birlikdə oxuyun.</p></div></div>
+  <div class="axtaris luget-axtar" role="search">
+    <label for="luget-q" class="gizli">Lüğətdə söz axtar</label>
+    <input id="luget-q" type="search" autocomplete="off" placeholder="Söz axtar: cərəyan, kəsr, virus…" aria-describedby="luget-say">
+  </div>
+  <p id="luget-say" class="netice-say" role="status" aria-live="polite"></p>
+  <dl class="luget" id="luget-siyahi"></dl>
+</section>
+
+<section class="konteyner bolme" id="plan" aria-labelledby="plan-bas">
+  <div class="bolme-bas"><div><h2 id="plan-bas">🗓️ Mənim planım: vizual cədvəl</h2><p data-oxu class="cap-gizle">Autizm spektri və diqqət çətinliyi olan uşaqlar dərsin hansı addımlarla keçəcəyini əvvəlcədən görəndə daha rahat olurlar. Cədvəli çap edin, uşaq hər addımı bitirəndə üstündən xətt çəksin.</p></div></div>
+  <ol class="vizual-plan" id="vizual-plan"></ol>
+  <div class="dugme-qrup cap-gizle" style="margin-top:14px"><button type="button" class="btn ikinci" id="plan-cap">🖨 Cədvəli çap et</button></div>
+</section>
+
+<section class="konteyner bolme cap-gizle" id="beledci" aria-labelledby="bel-bas">
+  <div class="bolme-bas"><div><h2 id="bel-bas">🧑‍🏫 Müəllim və valideyn üçün bələdçi</h2><p data-oxu>Hər uşaq üçün üç sual verin: məlumatı necə görür, necə iştirak edir və bildiyini necə göstərir?</p></div></div>
+  <div class="sebeke uygunlasdirma">
+    <article class="blok">
+      <h3>👀 Təqdimat: necə görür?</h3>
+      <ul>
+        <li data-oxu>Simulyatoru “⛶ Tam ekran” ilə böyük ekranda açın.</li>
+        <li data-oxu>Ekrandakı sözlü təsviri ucadan oxuyun: “Gərginlik 6 volt, lampa orta parlaqlıqda yanır.”</li>
+        <li data-oxu>Rəngi deyəndə adını da deyin: “qırmızı, yəni turşu”.</li>
+      </ul>
+    </article>
+    <article class="blok">
+      <h3>🙌 İştirak: necə edir?</h3>
+      <ul>
+        <li data-oxu>Cüt işi: bir uşaq idarə edir, digəri nəticəni yazır, sonra yer dəyişirlər.</li>
+        <li data-oxu>Siçan çətindirsə, klaviatura və ya planşet istifadə edin.</li>
+        <li data-oxu>Əvvəlcə sadə rejimdə başlayın, uşaq hazır olanda normal rejimə keçin.</li>
+      </ul>
+    </article>
+    <article class="blok">
+      <h3>✅ Qiymətləndirmə: necə göstərir?</h3>
+      <ul>
+        <li data-oxu>Mini-testin suallarını 🔊 düyməsi ilə oxutdurun və ya cavabı şifahi qəbul edin.</li>
+        <li data-oxu>Vaxt məhdudiyyəti qoymayın, testi təkrar həll etməyə icazə verin.</li>
+        <li data-oxu>Uşağı başqaları ilə yox, öz əvvəlki nəticəsi ilə müqayisə edin.</li>
+      </ul>
+    </article>
+  </div>
+  <h3 style="margin-top:26px">Hər simulyator üçün: 5 addımda necə istifadə edim?</h3>
+  <div id="addim-siyahi"></div>
+  <div class="blok qeyd" style="margin-top:18px">
+    <b>🏠 Valideyn üçün: evdə</b>
+    <ul style="margin:.5em 0 0">
+      <li data-oxu>Qısa seanslar edin: 10–15 dəqiqə kifayətdir. Uşaq yorulanda dayanın.</li>
+      <li data-oxu>Bir dəfəyə bir tapşırıq verin və uğuru tərifləyin.</li>
+      <li data-oxu>Uşaqdan “Sən necə düşünürsən, nə olacaq?” deyə soruşun, sonra birlikdə yoxlayın.</li>
+      <li data-oxu>Simulyatoru real həyatla bağlayın: limonun dadı, bitkini sulamaq, pizzanı bölmək.</li>
+      <li data-oxu>Səs, işıq və animasiya uşağı narahat edirsə, sakit rejimi açın.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="konteyner bolme cap-gizle" aria-labelledby="vereq-bas">
+  <div class="blok inkl-banner">
+    <span class="boyuk-ikon" aria-hidden="true">🖨</span>
+    <div><h2 id="vereq-bas" style="margin-bottom:.3em">Çap üçün iş vərəqləri</h2><p style="margin:0" data-oxu>Hər simulyator üçün bir səhifəlik şəkilli iş vərəqi. Çap edin və ya “PDF kimi saxla” seçin.</p></div>
+    <a class="btn" href="vereq.html">İş vərəqlərinə bax</a>
+  </div>
+</section>
+</main>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="js/db.js"></script>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/autizm-data.js"></script>
+<script src="js/inkluziv.js"></script>
+</body>
+</html>
