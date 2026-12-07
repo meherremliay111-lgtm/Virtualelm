@@ -36,6 +36,11 @@
       return cariIstifadeci;
     },
     cari: function () { return cariIstifadeci; },
+    // AI funksiyası (api/sim-yarat.js) üçün girişin müvəqqəti tokeni: server istifadəçini bununla yoxlayır
+    girisTokeni: async function () {
+      if (!client) return null;
+      try { var r = await client.auth.getSession(); return r.data.session ? r.data.session.access_token : null; } catch (e) { return null; }
+    },
 
     // "Google ilə daxil ol": istifadəçi Google səhifəsinə gedir və eyni səhifəyə qayıdır
     googleIleDaxil: async function () {

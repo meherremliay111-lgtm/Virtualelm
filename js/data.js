@@ -7,7 +7,8 @@ window.FENNLER = {
   biologiya:   { ad: "Biologiya",   reng: "var(--biologiya)",   ikon: "🌿" },
   riyaziyyat:  { ad: "Riyaziyyat",  reng: "var(--riyaziyyat)",  ikon: "➗" },
   cografiya:   { ad: "Coğrafiya",   reng: "var(--cografiya)",   ikon: "🌍" },
-  informatika: { ad: "İnformatika", reng: "var(--informatika)", ikon: "💻" }
+  informatika: { ad: "İnformatika", reng: "var(--informatika)", ikon: "💻" },
+  tebiet:      { ad: "Təbiət",      reng: "var(--tebiet)",      ikon: "🌱" }
 };
 
 // Sinif səviyyələri (sıralama üçün "sira" istifadə olunur)

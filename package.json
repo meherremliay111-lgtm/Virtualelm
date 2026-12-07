@@ -1,0 +1,12 @@
+{
+  "name": "virtual-lab",
+  "private": true,
+  "type": "module",
+  "description": "Virtual Lab: statik sayt + AI ilə simulyator hazırlamaq üçün Vercel funksiyası (api/)",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

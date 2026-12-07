@@ -10,7 +10,7 @@
       el("div", { class: "blok bos-veziyyet" }, [
         el("p", { style: "font-size:3rem;margin:0", "aria-hidden": "true", text: ikon }),
         el("h1", { text: metn }),
-        el("a", { class: "btn", href: "index.html#muellim-simler", text: "Müəllim simulyatorlarına bax" })
+        el("a", { class: "btn", href: "index.html#muellim-simler", text: "Başqa simulyatorlara bax" })
       ])
     ]));
   }
@@ -24,7 +24,7 @@
     if (!t || !Array.isArray(t.addimlar) || t.addimlar.length < 2) return mesaj("🔍", "Simulyator tapılmadı və ya hələ paylaşılmayıb.");
 
     var f = FENNLER[t.fenn] || { ad: "", ikon: "" };
-    document.title = t.ad + " · Müəllim simulyatoru · Virtual Lab";
+    document.title = t.ad + " · Studiya simulyatoru · Virtual Lab";
     yolGosterici([["index.html", "Ana səhifə"], ["index.html#muellim-simler", "Müəllim simulyatorları"], [null, t.ad]]);
     esas.textContent = "";
     if (t.status !== "tesdiq") {
@@ -34,7 +34,7 @@
       ]));
     }
     esas.appendChild(el("div", { class: "konteyner az-sim", style: "padding-top:16px" }, [
-      el("span", { class: "etiket fenn", style: "--fc:" + (f.reng || "var(--esas)"), text: "🧑‍🏫 Müəllim simulyatoru · " + f.ikon + " " + f.ad })
+      el("span", { class: "etiket fenn", style: "--fc:" + (f.reng || "var(--esas)"), text: "✨ Studiya simulyatoru · " + f.ikon + " " + f.ad })
     ]));
     addimSimQur(esas, {
       id: "t-" + t.id, ad: t.ad, ikon: t.ikon, baslangic: t.baslangic,

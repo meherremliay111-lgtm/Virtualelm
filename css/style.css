@@ -23,6 +23,7 @@
   --riyaziyyat: #7048E8;
   --cografiya: #0B7285;
   --informatika: #5C5F66;
+  --tebiet: #5F7A1A;
   --sim-fon: #fbfcff;
   --fokus: #ffbf47;
   --sriftmiqyas: 1;
@@ -50,6 +51,7 @@ html.qaranliq {
   --riyaziyyat: #a48bff;
   --cografiya: #4fc0d0;
   --informatika: #b4b8c2;
+  --tebiet: #b5d36b;
   --sim-fon: #121a2a;
   color-scheme: dark;
 }
@@ -70,7 +72,7 @@ html.kontrast {
   --kolge: none;
   --kolge-boyuk: none;
   --fizika: #9cc3ff; --kimya: #ffb38a; --biologiya: #8dff9e;
-  --riyaziyyat: #d2c2ff; --cografiya: #7ff0ff; --informatika: #fff;
+  --riyaziyyat: #d2c2ff; --cografiya: #7ff0ff; --informatika: #fff; --tebiet: #e6ff8a;
   --sim-fon: #000;
   --fokus: #00e5ff;
   color-scheme: dark;
@@ -617,3 +619,20 @@ button.yaddas-x { cursor: pointer; }
 .yaddas-x[aria-pressed="true"] { border-color: var(--esas); background: var(--esas-acik); }
 .yaddas-x.tapildi { border-color: var(--ugur); background: color-mix(in srgb, var(--ugur) 18%, var(--kart)); }
 .yaddas-x.unudulub { border-color: #E8A400; background: color-mix(in srgb, #E8A400 18%, var(--kart)); }
+
+/* ---- Simulyator studiyası: AI ilə yaratmaq ---- */
+.ai-panel { display: grid; gap: 14px; max-width: 760px; }
+.ai-panel h2 { margin: 0; }
+.ai-log { display: grid; gap: 10px; }
+.ai-log:empty { display: none; }
+.ai-balon { border: 1.5px solid var(--xett); border-radius: 14px; padding: 10px 14px; display: grid; gap: 8px; max-width: 92%; }
+.ai-balon p { margin: 0; white-space: pre-wrap; }
+.ai-sen { justify-self: end; background: color-mix(in srgb, var(--esas) 10%, var(--kart)); }
+.ai-ai { justify-self: start; background: var(--fon); }
+.ai-kim { font-size: .8rem; font-weight: 800; color: var(--zeif); }
+.ai-sual { display: grid; gap: 6px; }
+.ai-yuklenir { color: var(--zeif); }
+.ai-numune { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ai-hazir { display: grid; gap: 10px; max-width: 760px; margin-top: 18px; border-color: var(--ugur); }
+.ai-hazir h2 { margin: 0; }
+.ai-addimlar { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
