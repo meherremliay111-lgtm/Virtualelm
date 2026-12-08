@@ -127,5 +127,22 @@ window.SUAL_BANKI = {
     { s: "Ortaq diş fırçası və ülgüc niyə istifadə edilməməlidir?", v: ["Gözəl deyil", "Üzərində qan qala bilər", "Tez xarab olur", "Bahadır"], d: 1, i: "Diş əti və dəri kəsiləndə alətdə qan qala bilər. Şəxsi gigiyena əşyaları ortaq olmur." },
     { s: "HİV testini harada etmək olar?", v: ["Yalnız xaricdə", "Poliklinikada, QİÇS mərkəzində (anonim və pulsuz)", "Apteklərdə dad ilə", "Heç yerdə"], d: 1, i: "Azərbaycanda Respublika QİÇS Mərkəzində və bölgə kabinetlərində test anonim və pulsuzdur." },
     { s: "Qan donoru olmaq HİV yoluxması üçün təhlükəlidirmi?", v: ["Bəli", "Xeyr, hər dəfə yeni birdəfəlik iynə istifadə olunur", "Yalnız qışda", "Yalnız uşaqlar üçün"], d: 1, i: "Qan verəndə steril birdəfəlik sistem istifadə olunur." }
+  ],
+  maddexasse: [
+    { s: "Şəkər ilə xörək duzunun hansı xassəsi eynidir?", v: ["Dadı", "Rəngi (ikisi də ağdır)", "Ərimə temperaturu", "Heç biri"], d: 1, i: "İkisi də ağ rəngli bərk maddədir, amma şəkər şirin, duz duzludur; şəkər 186°C-də, duz 801°C-də əriyir." },
+    { s: "Şəkər neçə dərəcədə əriyir?", v: ["0°C", "80°C", "186°C", "801°C"], d: 2, i: "Dərslikdə verildiyi kimi şəkər 186°C-də əriyir." },
+    { s: "Xörək duzu neçə dərəcədə əriyir?", v: ["100°C", "186°C", "801°C", "3400°C"], d: 2, i: "Xörək duzunun ərimə temperaturu 801°C-dir." },
+    { s: "Su neçə dərəcədə qaynayır?", v: ["0°C", "78°C", "100°C", "218°C"], d: 2, i: "Suyun qaynama temperaturu 100°C, buzun ərimə temperaturu 0°C-dir." },
+    { s: "Su 50°C-də hansı haldadır?", v: ["Bərk (buz)", "Maye", "Qaz (buxar)", "Bərk və qaz"], d: 1, i: "50°C 0°C-dən yuxarı, 100°C-dən aşağıdır, ona görə su maye haldadır." },
+    { s: "Su −5°C-də hansı haldadır?", v: ["Bərk (buz)", "Maye", "Qaz", "Qaynayır"], d: 0, i: "Ərimə temperaturundan (0°C) aşağıda su bərk haldadır, yəni buzdur." },
+    { s: "Naftalin 80°C-də əriyir, 218°C-də qaynayır. 100°C-də hansı haldadır?", v: ["Bərk", "Maye", "Qaz", "Əriyir"], d: 1, i: "100°C ərimə temperaturundan yuxarı, qaynama temperaturundan aşağıdır: maye." },
+    { s: "Ərimə temperaturu 10°C, qaynama temperaturu 84°C olan maddəni 30°C-dən 95°C-yə qədər qızdırdıq. Nə baş verər?", v: ["Maye bərkə çevrilər", "Maye qaza çevrilər (qaynayar)", "Bərk mayeyə çevrilər", "Heç nə"], d: 1, i: "30°C-də maddə maye, 95°C-də isə qazdır: 84°C-də qaynayıb qaza çevrilir." },
+    { s: "Həmin maddəni (10°C / 84°C) 50°C-dən 2°C-yə qədər soyutduq. Nə baş verər?", v: ["Maye bərkə çevrilər (donar)", "Maye qaza çevrilər", "Qaz mayeyə çevrilər", "Heç nə"], d: 0, i: "50°C-də maye, 2°C-də isə ərimə temperaturundan aşağıdır: maddə bərkiyir." },
+    { s: "Közərmə lampasının spiralı nə üçün volframdan hazırlanır?", v: ["Volfram ucuzdur", "Elektriki yaxşı keçirir və ərimə temperaturu çox yüksəkdir (3400°C)", "Volfram şəffafdır", "Volframın iyi yoxdur"], d: 1, i: "Spiral 3000°C-yə qədər qızır, volfram isə 3400°C-də əriyir, ona görə ərimir və közərərək işıq saçır." },
+    { s: "Naməlum maddənin iyini necə yoxlamaq lazımdır?", v: ["Qabı burna yaxın tutub iyləmək", "Qabı üzə yaxın tutmadan, əllə havanı özünə tərəf yelpikləmək", "Dadına baxmaq", "Əllə toxunmaq"], d: 1, i: "Bəzi maddələrin buxarı və qazlar sağlamlıq üçün təhlükəlidir, ona görə qabı üzə yaxın tutmaq olmaz." },
+    { s: "Təhlükəsizliyinə əmin olmadığın maddənin dadını yoxlamaq olarmı?", v: ["Bəli, az miqdarda", "Xeyr, bu təhlükəlidir", "Yalnız maye olanda", "Yalnız ağ rəngli olanda"], d: 1, i: "Keçmişdə bəzi alimlər maddələrin dadına baxarkən zəhərlənirdi. Laboratoriyada maddələrin dadına baxılmır." },
+    { s: "Stəkanda şəffaf maye var. Onun su olduğunu necə müəyyən etmək olar?", v: ["Rənginə baxmaqla", "Qaynama temperaturunu ölçməklə (su 100°C-də qaynayır)", "Dadına baxmaqla", "Stəkanı silkələməklə"], d: 1, i: "Bir çox maye rəngsiz və şəffafdır. Qaynama temperaturunu ölçüb 100°C ilə müqayisə etmək olar." },
+    { s: "Şüşə stəkan buzu qızdırarkən niyə ərimir?", v: ["Şüşənin ərimə temperaturu suyunkundan çox yüksəkdir", "Şüşə maye maddədir", "Şüşə istini keçirmir", "Spirt lampası şüşəni qızdırmır"], d: 0, i: "Hər maddənin öz ərimə temperaturu var. Şüşə spirt lampasının verdiyi temperaturdan xeyli yüksək temperaturda əriyir." },
+    { s: "Otaq temperaturunda (20°C) maye halda olan metal hansıdır?", v: ["Dəmir", "Volfram", "Civə", "Mis"], d: 2, i: "Civə −39°C-də əriyir və 357°C-də qaynayır, ona görə otaq temperaturunda mayedir." }
   ]
 };

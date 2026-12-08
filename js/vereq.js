@@ -19,7 +19,8 @@
     robot: ["Səviyyə", "Proqramım", "Neçə blok?"],
     qics: ["İl", "CD4 sayı", "Müalicə var / yox"],
     sulfat: ["Maddə", "Turşu (seyr. / qatı)", "Nə müşahidə etdim?"],
-    qicsyol: ["Vəziyyət", "Keçir / keçmir", "Qorunma yolu"]
+    qicsyol: ["Vəziyyət", "Keçir / keçmir", "Qorunma yolu"],
+    maddexasse: ["Vaxt (dəq)", "Temperatur (°C)", "Halı (bərk / maye / qaz)"]
   };
 
   function vereq(s) {

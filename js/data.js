@@ -397,6 +397,41 @@ window.SIMULYATORLAR = [
       "Mifləri simulyatorun nəticələri ilə yoxlayın: hansı düz, hansı səhv idi?",
       "“HİV və QİÇS: immun sistem” simulyatoru ilə virusun bədənə təsirini göstərin və mini-testi həll edin."
     ]
+  },
+  {
+    id: "maddexasse",
+    ad: "Maddənin fiziki xassələri",
+    fenn: "tebiet",
+    seviyye: ["orta"],
+    sinif: "6-cı sinif",
+    ikon: "🧊",
+    qisa: "Buzu spirt lampası ilə qızdır, ərimə və qaynama temperaturunu ölç. Maddələrin rəngini, iyini, dadını və halını müqayisə et.",
+    acar: ["maddə", "xassə", "fiziki xassə", "ərimə", "qaynama", "temperatur", "termometr", "buz", "su", "buxar", "bərk", "maye", "qaz", "hal", "rəng", "iy", "dad", "şəkər", "xörək duzu", "naftalin", "civə", "volfram", "təbiət"],
+    meqsed: "Maddələrin rəng, iy, dad, hal, ərimə və qaynama temperaturu kimi fiziki xassələrini tanımaq, ərimə və qaynama temperaturunu ölçmək və onlara görə maddənin istənilən temperaturda hansı halda olduğunu müəyyən etmək.",
+    tapsiriq: [
+      "Buz parçalarını qızdır. Buz neçə dərəcədə əriməyə başladı, su neçə dərəcədə qaynadı? Göstəriciləri “Göstəricini qeyd et” düyməsi ilə cədvələ yaz.",
+      "Buz əriyən və su qaynayan müddətdə temperatur dəyişdimi? Qrafikdə həmin hissələri tap.",
+      "“Naməlum şəffaf maye”ni qızdır və qaynama temperaturunu ölç. Bu maye sudurmu?",
+      "2-ci bölmədə “Dərslikdəki maddə”ni (ərimə 10°C, qaynama 84°C) seç. O, 5°C, 20°C və 90°C-də hansı halda olar?"
+    ],
+    test: [
+      { s: "Maddənin hansı fiziki xassəsini duyğu orqanlarımızla müəyyən edə bilərik?", v: ["Rəngini", "Ərimə temperaturunu", "Qaynama temperaturunu", "Sıxlığını"], d: 0, i: "Rəng, iy və dad kimi xassələri duyğu orqanlarımızla, ərimə və qaynama temperaturunu isə ölçmə ilə müəyyən edirik." },
+      { s: "Buz əriyən müddətdə termometrin göstəricisi necə dəyişir?", v: ["Durmadan artır", "Azalır", "Dəyişmir, 0°C olaraq qalır", "100°C-yə qalxır"], d: 2, i: "Buz tamamilə əriyənə qədər temperatur 0°C-də qalır. Su qaynayarkən də temperatur (100°C) dəyişmir." },
+      { s: "Ərimə temperaturu 10°C, qaynama temperaturu 84°C olan maddə 20°C-də hansı haldadır?", v: ["Bərk", "Maye", "Qaz", "Həm bərk, həm qaz"], d: 1, i: "20°C ərimə temperaturundan yuxarı, qaynama temperaturundan aşağıdır, ona görə maddə maye haldadır." }
+    ],
+    sade: "Buz soyuqda bərkdir. Qızdıranda əriyib suya çevrilir. Çox qızdıranda su qaynayıb buxar olur.",
+    ipucu: [
+      { k: 2, t: "“Spirt lampasını yandır” düyməsini bas və termometrə bax." },
+      { k: 3, t: "Buz əriməyə başlayanda “Göstəricini qeyd et” düyməsini bas. Su qaynayanda yenə bas." },
+      { k: 0, t: "İndi 2-ci bölməyə keç: maddəni və temperaturu seç, halını müəyyən et." }
+    ],
+    addimlar: [
+      "Dərsə real təcrübə ilə başlayın: stəkanda buz, termometr və spirt lampası (və ya şəkil).",
+      "Simulyatorda buzu qızdırın, şagirdlər termometrin göstəricilərini dəftərə qeyd etsin.",
+      "Qrafikdə “düz hissələri” göstərin: ərimə və qaynama zamanı temperatur dəyişmir.",
+      "2-ci bölmədə şəkər və xörək duzunu müqayisə edin: rəngi eyni, dadı və ərimə temperaturu fərqli.",
+      "“Naməlum maye” tapşırığını “Düşün, müzakirə et, paylaş” kimi qrupla həll edin, sonra mini-testə keçin."
+    ]
   }
 ];
 
@@ -462,6 +497,9 @@ window.SADE_LUGET = [
   { s: "Kəsr", i: "🍕", sim: "kesrler", t: "Bütövün bərabər hissələrindən bir neçəsi. 3/4: bütöv 4 bərabər hissəyə bölünüb, 3 hissə götürülüb." },
   { s: "Surət və məxrəc", i: "➗", sim: "kesrler", t: "Kəsrin üstündəki rəqəm surətdir (neçə hissə götürülüb), altındakı məxrəcdir (bütöv neçə hissəyə bölünüb)." },
   { s: "Yerin oxu", i: "🌐", sim: "fesiller", t: "Yerin öz ətrafında fırlandığı xəyali xətt. Ox təxminən 23,5° maildir, buna görə fəsillər dəyişir." },
+  { s: "Fiziki xassə", i: "🔍", sim: "maddexasse", t: "Maddənin rəngi, iyi, dadı, halı, ərimə və qaynama temperaturu kimi əlamətləri. Bəzilərini duyğu orqanları ilə, bəzilərini ölçmə ilə bilirik." },
+  { s: "Ərimə temperaturu", i: "🧊", sim: "maddexasse", t: "Bərk maddənin mayeyə çevrildiyi temperatur. Buz 0°C-də əriyir." },
+  { s: "Qaynama temperaturu", i: "♨", sim: "maddexasse", t: "Mayenin qaynayıb qaza çevrildiyi temperatur. Su 100°C-də qaynayır." },
   { s: "Alqoritm", i: "🤖", sim: "robot", t: "Məqsədə çatmaq üçün ardıcıl, dəqiq addımlar. Robot üçün yazdığın proqram da alqoritmdir." },
   { s: "Dövr (təkrarla)", i: "🔁", sim: "robot", t: "Eyni əmrin bir neçə dəfə yerinə yetirilməsi. Məsələn: “irəli” × 4." }
 ];

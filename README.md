@@ -10,7 +10,7 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 |---|---|
 | `index.html` + `js/home.js` | Ana səhifə: məqsəd, 3 addım, axtarış, filtrlər, sıralama, canlı “Ən çox açılanlar” |
 | `sim.html` + `js/sim-page.js` | Simulyator səhifəsi: sadə rejim, seçilmişlər, şəkil, link, tam ekran, bələdçi, tapşırıqlar, mini-test |
-| `js/sims/*.js` | 11 simulyator: ohm, atis, ph, bitki, qics, qicsyol, ekosistem, kesrler, fesiller, robot, sulfat |
+| `js/sims/*.js` | 12 simulyator: ohm, atis, ph, bitki, qics, qicsyol, ekosistem, kesrler, fesiller, maddexasse, robot, sulfat |
 | `js/sual-banki.js` | Mini-testlər üçün əlavə sual bankı: test hər dəfə fərqli 5 sual seçir |
 | `js/tercume.js` | Səsli oxuma üçün ingilis və rus tərcümələri |
 | `nitq.html` + `js/nitq.js` | Loqopedik və psixoloji testlər, nitq simulyatorları |
