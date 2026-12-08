@@ -44,6 +44,10 @@
       en: ["Compare the reactions of sulfuric acid with metals, a basic oxide, an alkali and salts, and see the difference between dilute and concentrated acid.", "Drop a substance into the acid and watch: bubbles, a colour change, a white precipitate, or nothing at all?"],
       ru: ["Сравнить реакции серной кислоты с металлами, основным оксидом, щёлочью и солями, увидеть разницу между разбавленной и концентрированной кислотой.", "Брось вещество в кислоту и посмотри: пузырьки, изменение цвета, белый осадок или ничего?"]
     },
+    maddexasse: {
+      en: ["Learn the physical properties of substances such as colour, smell, taste, state, melting point and boiling point, measure the melting and boiling points, and use them to tell which state a substance is in at any temperature.", "Ice is solid when it is cold. When we heat it, it melts and turns into water. When we heat it a lot, the water boils and becomes steam."],
+      ru: ["Узнать физические свойства веществ: цвет, запах, вкус, агрегатное состояние, температуру плавления и кипения, измерить их и по ним определить, в каком состоянии вещество находится при любой температуре.", "Лёд на холоде твёрдый. Если его нагреть, он тает и превращается в воду. Если сильно нагреть, вода закипает и становится паром."]
+    },
     qicsyol: {
       en: ["Tell apart the ways HIV is and is not transmitted, know how to protect yourself, and understand that discrimination against people living with HIV is groundless.", "Look at the picture and choose: is HIV transmitted this way or not? Shaking hands and hugging are safe."],
       ru: ["Различать, как ВИЧ передаётся и как не передаётся, знать способы защиты и понимать, что дискриминация людей с ВИЧ необоснованна.", "Посмотри на картинку и выбери: передаётся ли ВИЧ таким путём? Рукопожатие и объятия безопасны."]
