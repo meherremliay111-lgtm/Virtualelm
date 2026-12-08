@@ -1,6 +1,6 @@
 # Virtual Lab
 
-Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 11 simulyator, əlçatanlıq paneli, Google ilə giriş.
+Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 7 fənn (Təbiət də daxil), 11 simulyator, əlçatanlıq paneli, Google ilə giriş.
 Hazırlayan: **AiLab** komandası (Vəliyeva Kəmalə, Ləman Səmadzadə, Aytəkin Məhərrəmli).
 Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Google girişi, Realtime), Vercel (yayım).
 
@@ -21,13 +21,15 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 | `js/db.js` | Supabase ilə bütün əlaqə |
 | `js/config.js` | Supabase URL və **anon public** açar (yalnız bunlar!) |
 | `autizm.html` + `js/autizm.js` + `js/autizm-data.js` | Autizm spektri üçün 4 xüsusi simulyator: addım-addım, “İndi / Sonra” lövhəsi, istəyə bağlı səs, fasilə, ulduz |
-| `muellim.html` + `js/muellim.js` | Müəllim studiyası: təsdiq istəmək, simulyator hazırlamaq, mənbə əlavə etmək, admin yoxlamasına göndərmək |
+| `muellim.html` + `js/muellim.js` | Simulyator studiyası: müəllim və şagird prompt yazır, AI suallar verib simulyatoru hazırlayır; sına, əl ilə düzəlt, admin yoxlamasına göndər |
+| `api/sim-yarat.js` | Vercel funksiyası: Claude API ilə simulyator hazırlayır. API açarı yalnız serverdə qalır, girişi və gündəlik limiti yoxlayır |
 | `tsim.html` + `js/tsim.js` | Müəllimin hazırladığı simulyatoru oynatmaq (yalnız admin təsdiqindən sonra hamıya açıqdır) |
 | `js/addim-sim.js` | Addım-addım simulyator mühərriki (autizm və müəllim simulyatorları üçün ortaq) |
 | `js/menbeler.js` | Mənbələr: PDF, şəkil, video, YouTube, TRIMS və e-dərslik linki, mətn; yoxlama və göstərmə |
 | `inkluziv.html`, `vereq.html`, `hesab.html`, `haqqimizda.html`, `admin.html` | Digər səhifələr |
 | `supabase/schema.sql` | Bazanın sxemi |
 | `supabase/qoruma-yenilemesi.sql` | Sayğac və test balı üçün əlavə qorunma |
+| `supabase/ai-simulyator.sql` | Şagird və müəllimə simulyator yaratmaq icazəsi, “Təbiət” fənni, AI sorğuları üçün gündəlik limit |
 | `supabase/muellim-simulyatorlari.sql` | Müəllim müraciətləri, müəllim simulyatorları, admin təsdiqi və “menbeler” fayl qovluğu (Storage) |
 | `vercel.json` | Təhlükəsizlik başlıqları (CSP və s.). Yeni xarici skript və ya şəkil ünvanı əlavə etsəniz, buraya da yazın |
 
@@ -50,12 +52,21 @@ Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt i
 6. Admin olmaq üçün SQL Editor-də: `insert into public.admins (user_id) select id from auth.users where email = 'sizin@gmail.com';`
 7. Müəllim simulyatorları üçün `supabase/muellim-simulyatorlari.sql`-i ən sonda işə salın (təkrar işə salmaq təhlükəsizdir). O, “menbeler” adlı **gizli** Storage qovluğunu da özü yaradır.
 
-### Müəllim necə simulyator hazırlayır?
+### Simulyatoru necə hazırlamaq olar? (müəllim və şagird)
 
-1. Müəllim Google ilə daxil olur, “Hesabım”da rolunu **Müəllim** seçir.
-2. “Müəllim studiyası” (`muellim.html`) səhifəsində **“📨 Müəllim kimi təsdiq istə”** düyməsini basır.
-3. Admin `admin.html`-də müraciəti təsdiqləyir. Şagird simulyator hazırlaya bilməz: bu qayda bazada (RLS) qorunur, yalnız düymədə yox.
-4. Müəllim simulyatoru və mənbələri hazırlayıb **“Paylaşmağa göndər”** basır. Admin yoxlayıb təsdiqləyir və ya səbəb yazıb geri qaytarır. Təsdiqə qədər simulyatoru və yüklənmiş faylları yalnız müəllim özü və admin görür.
+1. Google ilə daxil ol → menyuda **“Simulyator hazırla”** (`muellim.html`) → **“✨ AI ilə yeni simulyator”**.
+2. Nə istədiyini sadə dillə yaz (məsələn: “4-cü sinif üçün maqnit nəyi çəkir”). Məlumat çatmasa, AI 1–3 qısa sual verir, cavabı bir kliklə seçmək olar.
+3. AI simulyatoru hazırlayır: **▶️ Sına**, lazım olsa dəyişiklik yaz və ya **✏️ Əl ilə düzəlt**.
+4. **📤 Adminə göndər** → simulyator “⏳ Admin yoxlayır” vəziyyətinə düşür. Admin `admin.html`-də təsdiqləyəndən sonra ana səhifədə hamı görür (bu qayda bazada, RLS ilə qorunur).
+
+### AI-ni qoşmaq (bir dəfə)
+
+1. `supabase/ai-simulyator.sql`-i `muellim-simulyatorlari.sql`-dən sonra SQL Editor-də işə salın.
+2. [console.anthropic.com](https://console.anthropic.com) → **API Keys** → yeni açar yaradın (hesaba balans əlavə etmək lazımdır).
+3. Vercel → layihə → **Settings → Environment Variables** → `ANTHROPIC_API_KEY` = həmin açar (Production) → **Redeploy**.
+4. İstəyə bağlı: `ANTHROPIC_MODEL` (standart: `claude-opus-5-5`; daha ucuz variant: `claude-sonnet-5-5`).
+
+Açar heç vaxt brauzerə və ya GitHub-a getmir. Hər istifadəçi gündə ən çox 40 AI sorğusu göndərə bilər (`ai_sorgu_qeyd` funksiyasında dəyişmək olar). AI qoşulmayıbsa, “🛠 Əl ilə hazırla” yenə işləyir.
 
 > `service_role` açarını və Google Client Secret-i heç vaxt heç bir fayla yazmayın.
 
@@ -63,7 +74,7 @@ Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt i
 
 1. Layihəni GitHub reposuna yükləyin.
 2. vercel.com → **Add New… → Project** → reponu seçin.
-3. Framework Preset **Other**, Build Command **boş**, Output Directory **boş** → **Deploy**.
+3. Framework Preset **Other**, Build Command **boş**, Output Directory **boş** → **Deploy**. (`api/` qovluğundakı funksiya avtomatik qurulur.)
 4. Alınan ünvanı Supabase-in **URL Configuration** bölməsinə əlavə edin (yuxarıda 4-cü addım).
 5. Sonrakı dəyişikliklər: `git push` → Vercel avtomatik yeniləyir.
 

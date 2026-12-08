@@ -1,21 +1,23 @@
-// Bu fayl "Müəllim studiyası" səhifəsidir (muellim.html): təsdiqlənmiş müəllim addım-addım simulyator hazırlayır, redaktə edir və paylaşmaq üçün adminə göndərir.
-// Şagird və təsdiqlənməmiş istifadəçi simulyator yarada bilməz: səhifə bunu göstərir, bazadakı RLS qaydası isə bunu məcburi edir.
-// Müəllimin yazdığı bütün mətnlər DOM-a yalnız textContent ilə yazılır.
+// Bu fayl "Simulyator studiyası" səhifəsidir (muellim.html): müəllim də, şagird də simulyator hazırlaya bilər.
+// Ən asan yol: istifadəçi sadə dillə nə istədiyini yazır, AI (api/sim-yarat.js) lazım olsa sual verir, sonra simulyatoru hazırlayır.
+// Hazır simulyator "Admin yoxlayır" vəziyyətinə düşür və hamı onu yalnız admin təsdiqləyəndən sonra görür (bazadakı RLS qaydası).
+// İstifadəçinin və AI-nin yazdığı bütün mətnlər DOM-a yalnız textContent ilə yazılır.
 (function () {
-  yolGosterici([["index.html", "Ana səhifə"], ["hesab.html", "Hesabım"], [null, "Müəllim studiyası"]]);
+  yolGosterici([["index.html", "Ana səhifə"], ["hesab.html", "Hesabım"], [null, "Simulyator studiyası"]]);
   var esas = document.getElementById("esas");
   var kont = el("div", { class: "konteyner bolme muellim-studiya" });
   esas.appendChild(kont);
 
   var STATUS = {
     qaralama: { ad: "📝 Qaralama", izah: "Yalnız siz görürsünüz." },
-    gozleyir: { ad: "⏳ Admin yoxlayır", izah: "Admin icazə verəndən sonra hamı görəcək." },
+    gozleyir: { ad: "⏳ Admin yoxlayır", izah: "Admin təsdiqləyəndən sonra hamı görəcək." },
     tesdiq: { ad: "✅ Paylaşılıb", izah: "Ana səhifədə hamı görür." },
     redd: { ad: "↩️ Geri qaytarılıb", izah: "Düzəldib yenidən göndərin." }
   };
   var MIN_ADDIM = 2, MAX_ADDIM = 8;
+  var rol = ""; // "muellim" | "sagird" | "" (AI-yə dilin sadəliyi üçün deyilir)
 
-  function bas(metn) { kont.textContent = ""; kont.appendChild(el("h1", { text: "🧑‍🏫 Müəllim studiyası" })); if (metn) kont.appendChild(el("p", { class: "az-giris", text: metn })); }
+  function bas(metn) { kont.textContent = ""; kont.appendChild(el("h1", { text: "✨ Simulyator studiyası" })); if (metn) kont.appendChild(el("p", { class: "az-giris", text: metn })); }
   function blok(ikon, metn, usaqlar) {
     var b = el("div", { class: "blok", style: "max-width:680px" }, [el("p", { style: "font-size:2.4rem;margin:0", "aria-hidden": "true", text: ikon }), el("p", { style: "font-weight:600", text: metn })]);
     (usaqlar || []).forEach(function (u) { b.appendChild(u); });
@@ -23,7 +25,7 @@
     return b;
   }
 
-  // ---- Giriş və icazə yoxlaması ----
+  // ---- Giriş: müəllim də, şagird də daxil olub simulyator hazırlaya bilər ----
   async function basla(user) {
     if (!DB.hazir) { bas(); blok("🔌", DB.qosulmaMesaji()); return; }
     if (!user) {
@@ -32,49 +34,26 @@
       g.innerHTML = GOOGLE_IKON + "<span>Google ilə daxil ol</span>";
       g.querySelector("span").style.display = "inline";
       g.addEventListener("click", DB.googleIleDaxil);
-      blok("🧑‍🏫", "Simulyatoru yalnız müəllimlər hazırlaya bilər. Müəllimsinizsə, Google ilə daxil olun, “Hesabım”da “Müəllim” seçin və təsdiq istəyin. Şagirdlər hazır simulyatorların hamısından pulsuz istifadə edə bilər.", [g, el("a", { class: "btn ikinci", href: "index.html#simulyatorlar", text: "Simulyatorlara bax" })]);
+      blok("✨", "Öz simulyatorunu hazırla! Müəllim də, şagird də bacarır: nə istədiyini sadə dillə yaz, qalanını süni intellekt hazırlayacaq. Başlamaq üçün Google ilə daxil ol.", [g, el("a", { class: "btn ikinci", href: "index.html#simulyatorlar", text: "Hazır simulyatorlara bax" })]);
       return;
     }
-    if (await DB.muellimmi()) return studiya();
-
-    bas();
     var p = (await DB.profil()) || {};
-    var m = await DB.muellimMuracieti();
-    if (m === "gozleyir") {
-      blok("⏳", "Müəllim müraciətiniz admin tərəfindən yoxlanılır. Təsdiqlənəndən sonra bu səhifədə simulyator hazırlaya biləcəksiniz.", [
-        el("button", { type: "button", class: "btn ikinci", text: "Müraciəti geri götür", onclick: async function () {
-          if (await DB.muellimMuracietiGeriGotur()) { toast("Müraciət geri götürüldü."); basla(user); } else toast("Alınmadı.", "xeta");
-        } })
-      ]);
-    } else if (m === "redd") {
-      blok("ℹ️", "Müəllim müraciətiniz təsdiqlənmədi. Sualınız varsa, sayt adminləri ilə əlaqə saxlayın.");
-    } else if (p.role !== "muellim") {
-      blok("🎒", (p.role === "sagird" ? "Siz şagird kimi daxil olmusunuz. " : "") + "Simulyatoru yalnız müəllimlər hazırlaya bilər. Siz isə hazır simulyatorların hamısından istifadə edə bilərsiniz.", [
-        el("a", { class: "btn", href: "index.html#simulyatorlar", text: "Simulyatorlara bax" }),
-        el("p", { style: "color:var(--zeif)", text: "Müəllimsinizsə, əvvəlcə “Hesabım” səhifəsində “Mən kiməm?” sualına “Müəllim” cavabını seçin, sonra buraya qayıdın." }),
-        el("a", { class: "btn ikinci", href: "hesab.html", text: "Hesabım" })
-      ]);
-    } else {
-      blok("🧑‍🏫", "Simulyator hazırlamaq üçün müəllim olduğunuzu admin təsdiqləməlidir. Müraciət edin: admin təsdiqləyəndən sonra studiya açılacaq.", [
-        el("button", { type: "button", class: "btn", text: "📨 Müəllim kimi təsdiq istə", onclick: async function () {
-          if (await DB.muellimMuracietEt()) { toast("Müraciət göndərildi.", "ugur"); basla(user); }
-          else toast("Müraciət göndərilmədi. Baza yenilənməyib ola bilər (supabase/muellim-simulyatorlari.sql).", "xeta");
-        } })
-      ]);
-    }
+    rol = (await DB.muellimmi()) ? "muellim" : (p.role === "sagird" || p.role === "muellim" ? p.role : "");
+    studiya();
   }
 
   // ---- Studiya: simulyatorlarım ----
   async function studiya() {
-    bas("Addım-addım simulyator hazırlayın: hər addımda şagird bir düymə basır və nəticəni görür. Simulyatoru hamı yalnız admin icazə verəndən sonra görür.");
+    bas("Simulyator hazırlamaq 3 addımdır: 1) nə istədiyini yaz, 2) AI-nin suallarına cavab ver, 3) hazır simulyatoru sına və adminə göndər. Admin təsdiqləyəndən sonra hamı görəcək.");
     var dq = el("div", { class: "dugme-qrup", style: "margin-bottom:18px" }, [
-      el("button", { type: "button", class: "btn", text: "➕ Yeni simulyator", onclick: function () { redaktor(null); } })
+      el("button", { type: "button", class: "btn boyuk", text: "✨ AI ilə yeni simulyator", onclick: function () { yarat(); } }),
+      el("button", { type: "button", class: "btn ikinci", text: "🛠 Əl ilə hazırla", onclick: function () { redaktor(null); } })
     ]);
     kont.appendChild(dq);
     var siyahi = el("section", { "aria-labelledby": "menim-bas" }, [el("h2", { id: "menim-bas", text: "Simulyatorlarım" })]);
     kont.appendChild(siyahi);
     var simler = await DB.menimSimlerim();
-    if (!simler.length) { siyahi.appendChild(el("p", { class: "bos-veziyyet", text: "Hələ simulyatorunuz yoxdur. “➕ Yeni simulyator” düyməsini basın." })); return; }
+    if (!simler.length) { siyahi.appendChild(el("p", { class: "bos-veziyyet", text: "Hələ simulyatorun yoxdur. “✨ AI ilə yeni simulyator” düyməsini bas." })); return; }
     var seb = el("div", { class: "sebeke" });
     simler.forEach(function (t) {
       var st = STATUS[t.status] || { ad: t.status, izah: "" };
@@ -89,7 +68,7 @@
       var q = el("div", { class: "dugme-qrup" });
       q.appendChild(el("button", { type: "button", class: "btn ikinci kicik", text: "✏️ Redaktə", onclick: function () { redaktor(t); } }));
       q.appendChild(el("a", { class: "btn ikinci kicik", href: "tsim.html?id=" + t.id, text: "👁 Önizlə" }));
-      if (t.status === "qaralama" || t.status === "redd") q.appendChild(el("button", { type: "button", class: "btn kicik", text: "📤 Paylaşmağa göndər", onclick: async function () {
+      if (t.status === "qaralama" || t.status === "redd") q.appendChild(el("button", { type: "button", class: "btn kicik", text: "📤 Adminə göndər", onclick: async function () {
         var r = await DB.simYaz({ status: "gozleyir" }, t.id);
         toast(r.ok ? "Admin yoxlamasına göndərildi." : "Alınmadı: " + r.xeta, r.ok ? "ugur" : "xeta");
         studiya();
@@ -111,6 +90,177 @@
     siyahi.appendChild(seb);
   }
 
+  // ---- AI ilə yaratmaq: prompt → (lazım olsa) suallar → hazır simulyator → sına → adminə göndər ----
+  var NUMUNELER = [
+    "3-cü sinif üçün: suyun buxarlanması və yağış necə yaranır",
+    "Maqnit hansı əşyaları çəkir? 4-cü sinif",
+    "Bitki işıqsız qalanda nə olur?",
+    "8-ci sinif: sadə elektrik dövrəsi, lampa niyə yanır"
+  ];
+
+  function yarat() {
+    bas();
+    var sohbet = [];   // [{ rol: "istifadeci" | "ai", metn }] — serverə göndərilir
+    var sonSim = null; // AI-nin son hazırladığı simulyator
+    var gozlenir = false;
+
+    var panel = el("section", { class: "blok ai-panel", "aria-labelledby": "ai-bas" });
+    panel.appendChild(el("h2", { id: "ai-bas", text: "✨ Yeni simulyator" }));
+    panel.appendChild(el("p", { style: "margin:0;color:var(--zeif)", text: "Nə haqqında simulyator istədiyini sadə dillə yaz. Məlumat çatmasa, AI sənə bir neçə qısa sual verəcək." }));
+
+    // İstəyə bağlı: fənn və sinif (seçilməsə AI özü soruşur və ya təxmin edir)
+    var fenn = secimEl([["", "Fərq etməz"]].concat(Object.keys(FENNLER).map(function (k) { return [k, FENNLER[k].ikon + " " + FENNLER[k].ad]; })), "");
+    var sev = secimEl([["", "Fərq etməz"]].concat(Object.keys(SEVIYYELER).map(function (k) { return [k, SEVIYYELER[k].ad]; })), "");
+    panel.appendChild(el("div", { class: "ms-setir" }, [sahe("Fənn (istəyə bağlı)", fenn), sahe("Sinif (istəyə bağlı)", sev)]));
+
+    var log = el("div", { class: "ai-log", role: "log", "aria-live": "polite", "aria-label": "AI ilə söhbət" });
+    panel.appendChild(log);
+
+    var giris = el("textarea", { rows: "3", maxlength: "1500", class: "ai-giris", placeholder: "Məsələn: 4-cü sinif üçün bitkinin böyüməsi: su, işıq və torpaq nəyə lazımdır" });
+    var gonder = el("button", { type: "submit", class: "btn", text: "Göndər ➤" });
+    var form = el("form", { class: "ai-form ms-form", novalidate: true }, [sahe("Sənin mesajın", giris, "Enter: göndər · Shift+Enter: yeni sətir"), el("div", { class: "dugme-qrup" }, [gonder,
+      el("button", { type: "button", class: "btn bos", text: "Ləğv et", onclick: function () { studiya(); } })])]);
+    panel.appendChild(form);
+
+    var numuneler = el("div", { class: "ai-numune" }, [el("span", { style: "color:var(--zeif);font-size:.9rem", text: "Nümunələr: " })]);
+    NUMUNELER.forEach(function (n) {
+      numuneler.appendChild(el("button", { type: "button", class: "btn ikinci kicik", text: n, onclick: function () { giris.value = n; giris.focus(); } }));
+    });
+    panel.appendChild(numuneler);
+    kont.appendChild(panel);
+
+    var onizleme = el("div", { class: "ai-onizleme" });
+    kont.appendChild(onizleme);
+
+    function balon(kim, usaqlar) {
+      var b = el("div", { class: "ai-balon ai-" + kim }, [el("span", { class: "ai-kim", text: kim === "sen" ? "Sən" : "✨ AI" })].concat(usaqlar));
+      log.appendChild(b);
+      b.scrollIntoView({ block: "nearest", behavior: ELC.sakitmi() ? "auto" : "smooth" });
+      return b;
+    }
+
+    // Sualın variantını basanda cavab mesaj qutusuna yazılır (bir neçə suala birdən cavab vermək olur)
+    function variantSec(sual, variant) {
+      var setir = sual.replace(/\?+\s*$/, "") + ": " + variant;
+      giris.value = giris.value.trim() ? giris.value.trim() + "\n" + setir : setir;
+      giris.focus();
+    }
+
+    // AI cavabını söhbət tarixçəsi üçün mətnə çevirir (növbəti sorğuda AI nə dediyini bilsin)
+    function aiMetni(c) {
+      if (c.veziyyet === "hazir") return (c.mesaj || "Simulyator hazırdır.") + "\nHazırladığım simulyator (JSON): " + JSON.stringify(c.sim);
+      if (c.veziyyet === "sual") return (c.mesaj ? c.mesaj + "\n" : "") + c.suallar.map(function (s, i) { return (i + 1) + ". " + s.sual; }).join("\n");
+      return c.mesaj || "";
+    }
+
+    async function gonderMesaj() {
+      var metn = giris.value.trim();
+      if (gozlenir) return;
+      if (metn.length < 3) { giris.setAttribute("aria-invalid", "true"); giris.focus(); toast("Bir az ətraflı yaz: nə haqqında simulyator istəyirsən?", "xeta"); return; }
+      if (sohbet.length >= 23) { toast("Söhbət çox uzandı. “Yenidən başla” ilə təzədən başla və ya əl ilə düzəlt.", "xeta"); return; }
+      giris.removeAttribute("aria-invalid");
+      numuneler.hidden = true;
+      balon("sen", [el("p", { text: metn })]);
+      sohbet.push({ rol: "istifadeci", metn: metn });
+      giris.value = "";
+      gozlenir = true; gonder.disabled = true; gonder.textContent = "Düşünür…";
+      var yuk = balon("ai", [el("p", { class: "ai-yuklenir", text: "🤔 Düşünürəm… (10–40 saniyə çəkə bilər)" })]);
+      var c;
+      try {
+        var token = await DB.girisTokeni();
+        var r = await fetch("/api/sim-yarat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + (token || "") },
+          body: JSON.stringify({ mesajlar: sohbet, fenn: fenn.value, seviyye: sev.value, rol: rol })
+        });
+        c = await r.json().catch(function () { return { xeta: "Server cavab vermədi (" + r.status + ")." }; });
+        if (!r.ok && !c.xeta) c.xeta = "Xəta: " + r.status;
+      } catch (e) { c = { xeta: "İnternet bağlantısını yoxlayın." }; }
+      yuk.remove();
+      gozlenir = false; gonder.disabled = false; gonder.textContent = "Göndər ➤";
+
+      if (c.xeta) {
+        sohbet.pop(); // uğursuz mesajı tarixçədən çıxarırıq ki, yenidən göndərmək olsun
+        giris.value = metn;
+        balon("ai", [el("p", { class: "qeyd xeberdar", style: "margin:0", text: "⚠️ " + c.xeta }),
+          el("button", { type: "button", class: "btn ikinci kicik", text: "🛠 Əl ilə hazırla", onclick: function () { redaktor(sonSim); } })]);
+        return;
+      }
+      sohbet.push({ rol: "ai", metn: aiMetni(c) });
+
+      if (c.veziyyet === "sual") {
+        var usaq = [];
+        if (c.mesaj) usaq.push(el("p", { text: c.mesaj }));
+        c.suallar.forEach(function (s) {
+          var d = el("div", { class: "ai-sual" }, [el("p", { style: "font-weight:700;margin:0", text: s.sual })]);
+          if (s.variantlar.length) {
+            var q = el("div", { class: "dugme-qrup" });
+            s.variantlar.forEach(function (v) { q.appendChild(el("button", { type: "button", class: "btn ikinci kicik", text: v, onclick: function () { variantSec(s.sual, v); } })); });
+            d.appendChild(q);
+          }
+          usaq.push(d);
+        });
+        usaq.push(el("p", { style: "margin:0;color:var(--zeif);font-size:.9rem", text: "Variantı bas və ya cavabını özün yaz, sonra “Göndər”." }));
+        balon("ai", usaq);
+        giris.focus();
+      } else if (c.veziyyet === "hazir") {
+        sonSim = c.sim;
+        balon("ai", [el("p", { text: (c.mesaj || "Simulyator hazırdır!") + " Aşağıda bax, sına və adminə göndər. Dəyişmək istədiyin bir şey varsa, buraya yaz." })]);
+        giris.placeholder = "Dəyişiklik istəyirsən? Məsələn: “Bir addım da əlavə et” və ya “Daha sadə dildə yaz”";
+        onizlemeCek();
+      } else {
+        balon("ai", [el("p", { text: c.mesaj || "Bu mövzuda simulyator hazırlaya bilmədim." })]);
+        giris.focus();
+      }
+    }
+
+    function onizlemeCek() {
+      onizleme.textContent = "";
+      var s = sonSim;
+      var f = FENNLER[s.fenn] || { ad: s.fenn, ikon: "" };
+      var k = el("section", { class: "blok ai-hazir", "aria-labelledby": "ai-hazir-bas" }, [
+        el("div", { class: "ms-ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: s.ikon }), el("span", { class: "etiket", text: "✅ Hazırdır" })]),
+        el("h2", { id: "ai-hazir-bas", text: s.ad }),
+        el("p", { style: "margin:0", text: s.qisa }),
+        el("p", { style: "margin:0;color:var(--zeif)", text: f.ikon + " " + f.ad + " · " + (SEVIYYELER[s.seviyye] || { ad: s.seviyye }).ad + " · " + s.addimlar.length + " addım" })
+      ]);
+      if (s.baslangic) k.appendChild(el("p", { style: "margin:0", text: "Başlanğıc: " + s.baslangic }));
+      var ol = el("ol", { class: "ai-addimlar" });
+      s.addimlar.forEach(function (a) { ol.appendChild(el("li", null, [el("b", { text: (a.ikon ? a.ikon + " " : "") + a.dugme }), el("span", { text: " — " + a.metn })])); });
+      k.appendChild(ol);
+      k.appendChild(el("p", { style: "margin:0" }, [el("b", { text: "Əsas fikir: " }), s.son]));
+      var sinaYer = el("div");
+      var q = el("div", { class: "dugme-qrup" });
+      q.appendChild(el("button", { type: "button", class: "btn", text: "📤 Adminə göndər", onclick: function () { yadaSal("gozleyir", this); } }));
+      q.appendChild(el("button", { type: "button", class: "btn ikinci", text: "▶️ Sına", onclick: function () {
+        sinaYer.textContent = "";
+        addimSimQur(sinaYer, JSON.parse(JSON.stringify(sonSim)), { siyahiUrl: "muellim.html", siyahiAd: "Studiyaya qayıt", ulduzAcar: "elm_studiya_onizleme" });
+        sinaYer.scrollIntoView({ behavior: ELC.sakitmi() ? "auto" : "smooth" });
+      } }));
+      q.appendChild(el("button", { type: "button", class: "btn ikinci", text: "✏️ Əl ilə düzəlt", onclick: function () { redaktor(sonSim); } }));
+      q.appendChild(el("button", { type: "button", class: "btn bos", text: "💾 Qaralama kimi saxla", onclick: function () { yadaSal("qaralama", this); } }));
+      q.appendChild(el("button", { type: "button", class: "btn bos", text: "🔁 Yenidən başla", onclick: function () { if (window.confirm("Söhbət və hazır simulyator silinsin?")) yarat(); } }));
+      k.appendChild(q);
+      onizleme.appendChild(k);
+      onizleme.appendChild(sinaYer);
+    }
+
+    async function yadaSal(status, btn) {
+      if (!sonSim) return;
+      btn.disabled = true;
+      var data = Object.assign({}, sonSim, { status: status, menbeler: [] });
+      var r = await DB.simYaz(data, null);
+      btn.disabled = false;
+      if (!r.ok) { toast("Saxlamaq alınmadı: " + r.xeta, "xeta"); return; }
+      toast(status === "gozleyir" ? "Göndərildi! Admin təsdiqləyəndən sonra hamı görəcək." : "Qaralama saxlandı.", "ugur");
+      studiya();
+    }
+
+    form.addEventListener("submit", function (e) { e.preventDefault(); gonderMesaj(); });
+    giris.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); gonderMesaj(); } });
+    giris.focus();
+  }
+
   // ---- Redaktor ----
   function sahe(etiket, inp, komek) {
     var idx = "f-" + Math.random().toString(36).slice(2, 8);
@@ -126,7 +276,7 @@
   }
 
   function redaktor(t) {
-    var yeni = !t;
+    var yeni = !t || !t.id; // AI-nin hazırladığı (hələ saxlanmamış) simulyator da "yeni"dir
     t = t || { ad: "", fenn: "fizika", seviyye: "orta", ikon: "🔬", qisa: "", baslangic: "", son: "", status: "qaralama",
       addimlar: [{ ikon: "", dugme: "", metn: "" }, { ikon: "", dugme: "", metn: "" }] };
     bas();
@@ -323,7 +473,7 @@
 
     f.appendChild(el("div", { class: "dugme-qrup", style: "margin-top:16px" }, [
       el("button", { type: "button", class: "btn ikinci", text: "💾 Qaralama kimi saxla", onclick: function () { saxla("qaralama"); } }),
-      el("button", { type: "submit", class: "btn", text: "📤 Saxla və paylaşmağa göndər" }),
+      el("button", { type: "submit", class: "btn", text: "📤 Saxla və adminə göndər" }),
       el("button", { type: "button", class: "btn bos", text: "Ləğv et", onclick: function () { studiya(); } })
     ]));
     f.addEventListener("submit", function (e) { e.preventDefault(); saxla("gozleyir"); });

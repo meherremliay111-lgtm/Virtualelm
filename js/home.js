@@ -162,14 +162,14 @@
     var list = await DB.paylasilanSimler();
     if (!list || !list.length) {
       qeyd.hidden = false;
-      qeyd.textContent = !DB.hazir ? DB.qosulmaMesaji() : list ? "Hələ paylaşılmış müəllim simulyatoru yoxdur." : "Müəllim simulyatorlarını yükləmək alınmadı.";
+      qeyd.textContent = !DB.hazir ? DB.qosulmaMesaji() : list ? "Hələ paylaşılmış simulyator yoxdur. İlk simulyatoru sən hazırla!" : "Simulyatorları yükləmək alınmadı.";
       return;
     }
     list.forEach(function (t) {
       var f = FENNLER[t.fenn] || { ad: t.fenn, ikon: "", reng: "var(--esas)" };
       var a = el("article", { class: "sim-kart" });
       a.style.setProperty("--fc", f.reng);
-      a.appendChild(el("div", { class: "ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: t.ikon }), el("span", { class: "sade-nisan", text: "🧑‍🏫 Müəllimdən" })]));
+      a.appendChild(el("div", { class: "ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: t.ikon }), el("span", { class: "sade-nisan", text: "✨ Studiyadan" })]));
       var ic = el("div", { class: "ic" });
       ic.appendChild(el("h3", null, [el("a", { href: "tsim.html?id=" + t.id, text: t.ad })]));
       ic.appendChild(el("p", { text: t.qisa }));

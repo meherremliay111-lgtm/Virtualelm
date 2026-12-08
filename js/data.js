@@ -7,7 +7,8 @@ window.FENNLER = {
   biologiya:   { ad: "Biologiya",   reng: "var(--biologiya)",   ikon: "🌿" },
   riyaziyyat:  { ad: "Riyaziyyat",  reng: "var(--riyaziyyat)",  ikon: "➗" },
   cografiya:   { ad: "Coğrafiya",   reng: "var(--cografiya)",   ikon: "🌍" },
-  informatika: { ad: "İnformatika", reng: "var(--informatika)", ikon: "💻" }
+  informatika: { ad: "İnformatika", reng: "var(--informatika)", ikon: "💻" },
+  tebiet:      { ad: "Təbiət",      reng: "var(--tebiet)",      ikon: "🌱" }
 };
 
 // Sinif səviyyələri (sıralama üçün "sira" istifadə olunur)
@@ -263,12 +264,12 @@ window.SIMULYATORLAR = [
   {
     id: "fesiller",
     ad: "Gecə-gündüz və fəsillər",
-    fenn: "cografiya",
+    fenn: "tebiet",
     seviyye: ["orta"],
     sinif: "5–6-cı sinif",
     ikon: "🌍",
     qisa: "Yeri Günəş ətrafında hərəkət etdir, Bakıda günün uzunluğunu və fəsilləri izlə.",
-    acar: ["fəsil", "gecə", "gündüz", "yer", "günəş", "orbit", "fırlanma", "ox", "yay", "qış", "bahar", "payız", "bakı", "gün uzunluğu", "planet"],
+    acar: ["fəsil", "gecə", "gündüz", "yer", "günəş", "orbit", "fırlanma", "ox", "yay", "qış", "bahar", "payız", "bakı", "gün uzunluğu", "planet", "təbiət"],
     meqsed: "Gecə-gündüzün Yerin öz oxu ətrafında fırlanmasından, fəsillərin isə Yerin oxunun maili olmasından yarandığını anlamaq.",
     tapsiriq: [
       "Ayı iyun et. Bakıda gün neçə saatdır? Sonra dekabr et və müqayisə et.",

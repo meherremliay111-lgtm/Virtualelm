@@ -57,7 +57,7 @@
     // Müəllim müraciətləri
     var b1 = el("section", { class: "blok", style: "margin-top:18px", "aria-labelledby": "mur-bas" }, [
       el("h2", { id: "mur-bas", text: "🧑‍🏫 Müəllim müraciətləri" }),
-      el("p", { style: "color:var(--zeif)", text: "Yalnız təsdiqlənmiş müəllim simulyator hazırlaya bilər. Şəxsi məlumat göstərilmir: e-poçtu yoxlamaq lazımdırsa, Supabase → Authentication → Users bölməsinə baxın." })
+      el("p", { style: "color:var(--zeif)", text: "Simulyatoru indi hər daxil olmuş istifadəçi (müəllim və şagird) hazırlaya bilər; burada yalnız müəllim statusu təsdiqlənir. Şəxsi məlumat göstərilmir: e-poçtu yoxlamaq lazımdırsa, Supabase → Authentication → Users bölməsinə baxın." })
     ]);
     if (!mur.length) b1.appendChild(el("p", { class: "bos-veziyyet", text: "Müraciət yoxdur." }));
     else {
@@ -68,7 +68,7 @@
         var q = el("td", { class: "dugme-qrup" });
         if (m.status !== "tesdiq") q.appendChild(el("button", { type: "button", class: "btn kicik", text: "✅ Təsdiqlə", "aria-label": m.ad + ": müəllim kimi təsdiqlə", onclick: async function () { yenile(await DB.adminMuellimQerar(m.user_id, true), m.ad + " müəllim kimi təsdiqləndi."); } }));
         if (m.status !== "redd") q.appendChild(el("button", { type: "button", class: "btn bos kicik", text: m.status === "tesdiq" ? "İcazəni götür" : "Rədd et", "aria-label": m.ad + ": " + (m.status === "tesdiq" ? "müəllim icazəsini götür" : "müraciəti rədd et"), onclick: async function () {
-          if (m.status === "tesdiq" && !window.confirm(m.ad + " artıq simulyator hazırlaya bilməyəcək və paylaşılmış simulyatorları gizlənəcək. Davam edək?")) return;
+          if (m.status === "tesdiq" && !window.confirm(m.ad + " artıq müəllim kimi görünməyəcək. Davam edək?")) return;
           yenile(await DB.adminMuellimQerar(m.user_id, false), "Qərar saxlandı.");
         } }));
         tb.appendChild(el("tr", null, [el("td", { text: m.ad }), el("td", { text: tarix(m.created_at) }), el("td", { text: MST[m.status] || m.status }), q]));
@@ -80,8 +80,8 @@
 
     // Simulyatorlar: paylaşmaq üçün icazə
     var b2 = el("section", { class: "blok", style: "margin-top:18px", "aria-labelledby": "msim-bas" }, [
-      el("h2", { id: "msim-bas", text: "📤 Müəllim simulyatorları: paylaşma icazəsi" }),
-      el("p", { style: "color:var(--zeif)", text: "Əvvəl “Önizlə” ilə açıb mətnləri və mənbələri yoxlayın: elmi düzgünlük, uşaq üçün uyğun dil, şəxsi məlumat olmaması, müəllif hüququ (kitab və videolardan icazəsiz böyük hissə köçürülməsin)." })
+      el("h2", { id: "msim-bas", text: "📤 Yeni simulyatorlar: paylaşma icazəsi" }),
+      el("p", { style: "color:var(--zeif)", text: "Müəllim və şagirdlərin (çoxu AI ilə) hazırladığı simulyatorlar. Əvvəl “Önizlə” ilə açıb mətnləri və mənbələri yoxlayın: elmi düzgünlük, uşaq üçün uyğun dil, şəxsi məlumat olmaması, müəllif hüququ (kitab və videolardan icazəsiz böyük hissə köçürülməsin)." })
     ]);
     if (!sims.length) b2.appendChild(el("p", { class: "bos-veziyyet", text: "Yoxlanılacaq simulyator yoxdur." }));
     sims.forEach(function (x) {
@@ -90,7 +90,7 @@
         el("div", { class: "ms-ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: x.ikon }), el("span", { class: "etiket ms-st ms-" + x.status, text: MST[x.status] || x.status })]),
         el("h3", { id: "as-" + x.id, text: x.ad }),
         el("p", { style: "margin:0", text: x.qisa }),
-        el("p", { style: "margin:0;color:var(--zeif);font-size:.9rem", text: f.ikon + " " + f.ad + " · " + (SEVIYYELER[x.seviyye] || { ad: x.seviyye }).ad + " · " + x.addim_sayi + " addım · 📚 " + (x.menbe_sayi || 0) + " mənbə · Müəllim: " + x.muellim + " · " + tarix(x.updated_at) })
+        el("p", { style: "margin:0;color:var(--zeif);font-size:.9rem", text: f.ikon + " " + f.ad + " · " + (SEVIYYELER[x.seviyye] || { ad: x.seviyye }).ad + " · " + x.addim_sayi + " addım · 📚 " + (x.menbe_sayi || 0) + " mənbə · Müəllif: " + x.muellim + (x.rol ? " (" + (ROL[x.rol] || x.rol) + ")" : "") + " · " + tarix(x.updated_at) })
       ]);
       var q = el("div", { class: "dugme-qrup" });
       q.appendChild(el("a", { class: "btn ikinci kicik", href: "tsim.html?id=" + x.id, text: "👁 Önizlə" }));
@@ -98,10 +98,10 @@
       if (x.status !== "redd") {
         var sid = "sebeb-" + x.id;
         var inp = el("input", { type: "text", id: sid, maxlength: "300", placeholder: "Məsələn: 2-ci addımdakı izahı düzəldin." });
-        k.appendChild(el("div", { class: "ms-sahe" }, [el("label", { for: sid, text: "Geri qaytarmaq səbəbi (müəllim görəcək)" }), inp]));
+        k.appendChild(el("div", { class: "ms-sahe" }, [el("label", { for: sid, text: "Geri qaytarmaq səbəbi (müəllif görəcək)" }), inp]));
         q.appendChild(el("button", { type: "button", class: "btn bos kicik", text: x.status === "tesdiq" ? "Paylaşımı dayandır" : "↩️ Geri qaytar", "aria-label": x.ad + ": " + (x.status === "tesdiq" ? "paylaşımı dayandır" : "geri qaytar"), onclick: async function () {
-          if (!inp.value.trim()) { inp.setAttribute("aria-invalid", "true"); inp.focus(); toast("Müəllim nəyi düzəldəcəyini bilsin: səbəbi yazın.", "xeta"); return; }
-          yenile(await DB.adminSimQerar(x.id, false, inp.value.trim()), "Müəllimə geri qaytarıldı.");
+          if (!inp.value.trim()) { inp.setAttribute("aria-invalid", "true"); inp.focus(); toast("Müəllif nəyi düzəldəcəyini bilsin: səbəbi yazın.", "xeta"); return; }
+          yenile(await DB.adminSimQerar(x.id, false, inp.value.trim()), "Müəllifə geri qaytarıldı.");
         } }));
       }
       k.appendChild(q);
